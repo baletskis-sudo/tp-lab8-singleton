@@ -1,4 +1,10 @@
+# logger.py
+import os
+
 class ApplicationLogger:
+    """
+    Паттерн Одиночка для системного логгера.
+    """
     _instance = None
 
     def __new__(cls):
@@ -18,4 +24,6 @@ class ApplicationLogger:
         print(f"[{level}] {message}")
 
     def clear_log(self):
-        open(self.log_file, "w", encoding="utf-8").close()
+        """Удаляет файл лога, если он существует."""
+        if os.path.exists(self.log_file):
+            os.remove(self.log_file)
